@@ -24,19 +24,19 @@ async function kafka_producer() {
             const partition = parseInt(partitionInput);
 
             if (isNaN(partition) || (partition !== 0 && partition !== 1)) {
-                console.log(`❌ Invalid partition. Please enter 0 or 1.\n`);
+                console.log(`Invalid partition. Please enter 0 or 1.\n`);
                 continue;
             }
 
             const key = await askQuestion('Enter message key: ');
             if (!key.trim()) {
-                console.log(`❌ Key cannot be empty.\n`);
+                console.log(`Key cannot be empty.\n`);
                 continue;
             }
 
             const value = await askQuestion('Enter message value: ');
             if (!value.trim()) {
-                console.log(`❌ Value cannot be empty.\n`);
+                console.log(`Value cannot be empty.\n`);
                 continue;
             }
 
@@ -55,7 +55,7 @@ async function kafka_producer() {
             }
             console.log('');
         } catch (error) {
-            console.error(`❌ Error sending message:`, error.message, '\n');
+            console.error(`Error sending message:`, error.message, '\n');
         }
     }
 
